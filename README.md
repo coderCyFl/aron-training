@@ -1,6 +1,6 @@
 # Aron Training
 
-Public website for Aron Training, a personal training practice. New clients can request a 1-hour trial session and complete a short two-step intake.
+Public website for Aron Training, a personal training practice. New clients can enquire about a 1-hour trial session with a short WhatsApp message.
 
 ## Live site
 
@@ -8,7 +8,7 @@ https://codercyfl.github.io/aron-training/
 
 Trial form: https://codercyfl.github.io/aron-training/trial.html
 
-The homepage includes programs, an about section, studio portraits, a competition-result section, a short explainer of how the trial works, and a compact FAQ. The trial form is two steps and is unchanged in its fields.
+The homepage includes programs, an about section, studio portraits, a competition-result section, a visible Connect area (Instagram, WhatsApp, and phone), a short explainer of how the trial works, and a compact FAQ. Enquiries are a short pre-filled WhatsApp message — there is no long intake form.
 
 ## Preview locally
 
@@ -24,7 +24,7 @@ Then open http://localhost:8080
 
 Trial requests are sent through WhatsApp click-to-chat. The number and Instagram handle are set in `js/config.js`.
 
-After a valid submit, `https://wa.me/85298588552?text=...` opens with a pre-filled message that includes the form answers. The visitor still needs to tap Send in WhatsApp. The site does not claim that a message was sent if WhatsApp did not open; a backup "Open WhatsApp to send" button stays on the thank-you screen.
+The trial page opens `https://wa.me/85298588552?text=...` with a short pre-filled enquiry (English, then a Chinese line). The visitor still needs to tap Send in WhatsApp. The site does not claim that a message was sent if WhatsApp did not open; a backup "Open WhatsApp to send" button stays on the page.
 
 Do not send leads to an agent or placeholder email. `contactEmail` and `formEndpoint` in `js/config.js` are optional fallbacks and should stay empty unless a real inbox is added later.
 
