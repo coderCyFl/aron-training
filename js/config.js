@@ -1,26 +1,24 @@
 /**
  * Aron Training — site configuration
  *
- * This site is static (GitHub Pages), so trial requests are not stored
- * on a server unless you hook up an email or form endpoint below.
+ * Trial requests are sent through WhatsApp click-to-chat (wa.me).
+ * This is a static GitHub Pages site, so the visitor's WhatsApp app or
+ * WhatsApp Web opens with a pre-filled message. They still need to tap Send.
+ * The form will not claim that a message was sent if WhatsApp did not open.
  *
- * Option 1 — mailto (simplest)
- *   Set contactEmail to Aron's real address. After a valid submit, the
- *   visitor's email app opens with a pre-filled message. They still need
- *   to press Send.
+ * Optional fallbacks (leave empty unless needed):
+ *   contactEmail — mailto, if WhatsApp is unavailable
+ *   formEndpoint — Formspree or FormSubmit URL
  *
- * Option 2 — Formspree
- *   Create a form at https://formspree.io and set formEndpoint to
- *   "https://formspree.io/f/xxxxxx". Leads arrive in Aron's inbox.
- *
- * Option 3 — FormSubmit
- *   Set formEndpoint to "https://formsubmit.co/ajax/real-email@domain.com"
- *   using Aron's real address. See https://formsubmit.co.
- *
- * Leave both values empty until a real address is available.
- * Do not use a placeholder or made-up email.
+ * Do not put a placeholder or made-up email here, and do not send leads
+ * to an agent or Grok Bot address.
  */
 window.ARON_TRAINING_CONFIG = {
+  whatsappNumber: "85298588552",
+  instagramHandle: "_aronfitness",
+  instagramUrl: "https://www.instagram.com/_aronfitness/",
+  phoneDisplay: "+852 9858 8552",
+  phoneTel: "+85298588552",
   contactEmail: "",
   formEndpoint: ""
 };
