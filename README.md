@@ -22,31 +22,17 @@ Then open http://localhost:8080
 
 ## Collecting trial requests
 
-GitHub Pages cannot store form submissions on its own. Delivery is configured in `js/config.js`.
+Trial requests are sent through WhatsApp click-to-chat. The number and Instagram handle are set in `js/config.js`.
 
-Until a real address is set, the form still validates and shows a thank-you screen. Visitors can copy their answers. Requests are **not** emailed automatically.
+After a valid submit, `https://wa.me/85298588552?text=...` opens with a pre-filled message that includes the form answers. The visitor still needs to tap Send in WhatsApp. The site does not claim that a message was sent if WhatsApp did not open; a backup "Open WhatsApp to send" button stays on the thank-you screen.
 
-### Option 1 — Mailto (simplest)
+Do not send leads to an agent or placeholder email. `contactEmail` and `formEndpoint` in `js/config.js` are optional fallbacks and should stay empty unless a real inbox is added later.
 
-1. Open `js/config.js`.
-2. Set `contactEmail` to Aron's real email address.
-3. Commit and push the change.
+## Contact
 
-After a valid submit, the visitor's email app opens with a pre-filled message. They still need to press Send. Long answers may be shortened in the email; the full text remains on the thank-you screen.
-
-### Option 2 — Formspree (recommended for reliability)
-
-1. Create a form at [formspree.io](https://formspree.io).
-2. Set `formEndpoint` in `js/config.js` to `https://formspree.io/f/xxxxxx`.
-3. Commit and push.
-
-Submissions are posted to Formspree and arrive in Aron's inbox without relying on the visitor's email app.
-
-### Option 3 — FormSubmit
-
-Set `formEndpoint` to `https://formsubmit.co/ajax/aron@example.com`, using Aron's real address. See [formsubmit.co](https://formsubmit.co).
-
-Do not put a placeholder or made-up address in `contactEmail`.
+- WhatsApp: [+852 9858 8552](https://wa.me/85298588552)
+- Phone: [+852 9858 8552](tel:+85298588552)
+- Instagram: [@_aronfitness](https://www.instagram.com/_aronfitness/)
 
 ## Deploy
 

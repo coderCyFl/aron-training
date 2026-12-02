@@ -164,7 +164,7 @@
     ].join("\n");
   }
 
-  function showThanks(summary, deliveryNote) {
+  function showThanks(summary, deliveryNote, waUrl) {
     form.classList.add("is-hidden");
     form.setAttribute("hidden", "");
     if (stepper) stepper.setAttribute("hidden", "");
@@ -172,11 +172,87 @@
     thanks.removeAttribute("hidden");
     summaryBox.textContent = summary;
     thanksDelivery.textContent = deliveryNote || "";
+    var waBtn = document.getElementById("wa-open-btn");
+    if (waBtn) {
+      if (waUrl) {
+        waBtn.setAttribute("href", waUrl);
+        waBtn.removeAttribute("hidden");
+      } else {
+        waBtn.setAttribute("hidden", "");
+      }
+    }
     thanks.scrollIntoView({ behavior: "smooth", block: "start" });
     var heading = thanks.querySelector("h1");
     if (heading) {
       heading.setAttribute("tabindex", "-1");
       heading.focus();
+    }
+  }
+
+  function buildWhatsAppText() {
+    var lines = [
+      "Hello Aron — I would like to book a 1-hour trial.",
+      "",
+      "Name: " + fieldValue("name"),
+      "Email: " + fieldValue("email"),
+      "Phone / WhatsApp: " + fieldValue("phone"),
+      "Age: " + fieldValue("age"),
+      "Weight: " + fieldValue("weight"),
+      "Exercise experience: " + fieldValue("experience"),
+      "Injuries or health conditions: " + fieldValue("health"),
+      "",
+      "Goals: " + fieldValue("goals"),
+      "What I want to achieve: " + fieldValue("achieve"),
+      "When I can train / format: " + fieldValue("schedule")
+    ];
+    var note = fieldValue("note");
+    if (note) lines.push("Other note: " + note);
+    return lines.join("\n");
+  }
+
+  function whatsappUrl() {
+    var cfg = config();
+    var num = String(cfg.whatsappNumber || "85298588552").replace(/\D/g, "");
+    if (!num) return "";
+    var text = buildWhatsAppText();
+    var url = "https://wa.me/" + num + "?text=" + encodeURIComponent(text);
+    if (url.length > 1800) {
+      var shortText = [
+        "Hello Aron — I would like to book a 1-hour trial.",
+        "Name: " + fieldValue("name"),
+        "Age: " + fieldValue("age"),
+        "Goals: " + fieldValue("goals"),
+        "When I can train / format: " + fieldValue("schedule"),
+        "Email: " + fieldValue("email"),
+        "Phone: " + fieldValue("phone"),
+        "(Full details are on the thank-you screen if this message was shortened.)"
+      ].join("\n");
+      url = "https://wa.me/" + num + "?text=" + encodeURIComponent(shortText);
+    }
+    return url;
+  }
+
+  function openWhatsApp(url) {
+    if (!url) return false;
+    var win = null;
+    try {
+      win = window.open(url, "_blank", "noopener,noreferrer");
+    } catch (err) {
+      win = null;
+    }
+    if (win) return true;
+    try {
+      var a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      return true;
+    } catch (err2) {
+      return false;
     }
   }
 
@@ -264,42 +340,54 @@
 
     var summary = buildSummary();
     var cfg = config();
+    var waUrl = whatsappUrl();
     var email = (cfg.contactEmail || "").trim();
     var endpoint = (cfg.formEndpoint || "").trim();
 
     if (submitBtn) submitBtn.disabled = true;
-    if (statusEl) statusEl.textContent = "Sending your request…";
+    if (statusEl) statusEl.textContent = "Opening WhatsApp…";
 
-    function finish(note) {
+    function finish(note, url) {
       try {
         window.sessionStorage.setItem("aronTrainingLastRequest", summary);
       } catch (err) {}
-      showThanks(summary, note);
+      var title = thanks ? thanks.querySelector("h1") : null;
+      if (title) title.textContent = "Your trial request is ready to send";
+      showThanks(summary, note, url || "");
+    }
+
+    function whatsappNote(opened) {
+      if (opened) {
+        return "WhatsApp should now be open with your trial request. Please tap Send so Aron receives it. If nothing opened, use the button below.";
+      }
+      return "WhatsApp did not open automatically. Tap the button below to open a chat with your details, then tap Send.";
     }
 
     if (endpoint) {
       postEndpoint(endpoint, summary)
         .then(function () {
-          finish("Your request has been sent. Aron will be in touch to confirm a time. You can also copy your answers below.");
+          var opened = openWhatsApp(waUrl);
+          finish("Your details were also saved through the form endpoint. " + whatsappNote(opened), waUrl);
         })
         .catch(function () {
-          if (email) {
+          var opened = openWhatsApp(waUrl);
+          if (!opened && email) {
             openMailto(email, summary);
-            finish("The direct form send could not be completed, so your email app should have opened with a pre-filled message. Please press Send. You can also copy your answers below.");
-          } else {
-            finish("Your request is ready, but it could not be sent automatically. Please copy your answers below and send them to Aron.");
+            finish("The form endpoint could not be reached. If WhatsApp did not open, your email app may have opened instead — please press Send. You can also use the WhatsApp button below.", waUrl);
+            return;
           }
+          finish(whatsappNote(opened), waUrl);
         });
       return;
     }
 
-    if (email) {
+    var opened = openWhatsApp(waUrl);
+    if (!opened && !waUrl && email) {
       openMailto(email, summary);
-      finish("If your email app opened, please press Send so Aron receives your request. You can also copy your answers below.");
+      finish("If your email app opened, please press Send so Aron receives your request. You can also copy your answers below.", "");
       return;
     }
-
-    finish("Your request is ready. Please copy your answers below and send them to Aron so the trial can be confirmed.");
+    finish(whatsappNote(opened), waUrl);
   });
 
   if (copyBtn) {
