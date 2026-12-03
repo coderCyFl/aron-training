@@ -8,7 +8,7 @@ https://codercyfl.github.io/aron-training/
 
 Trial form: https://codercyfl.github.io/aron-training/trial.html
 
-The homepage includes programs, an about section, studio portraits, a competition-result section, a visible Connect area (Instagram, WhatsApp, and phone), a short explainer of how the trial works, and a compact FAQ. Enquiries are a short pre-filled WhatsApp message — there is no long intake form.
+The homepage includes a Connect area (Instagram, WhatsApp, and phone), client transformations, programs, an about section, a competition-result section, a short explainer of how the trial works, and a compact FAQ. Enquiries are a short pre-filled WhatsApp message — there is no long intake form.
 
 ## Preview locally
 
@@ -42,4 +42,4 @@ A workflow in `.github/workflows/pages.yml` deploys the repository root to Pages
 
 ## Photos
 
-Photos of Aron are in `images/`: `aron-front.jpg`, `aron-back.jpg`, `aron-studio-jeans.jpg`, `aron-studio-action.jpg`, and the competition photo `aron-wnbf-macau-2026.jpg`.
+Photos of Aron are in `images/`: `aron-front.jpg`, `aron-back.jpg`, `aron-studio-jeans.jpg`, `aron-studio-action.jpg`, and the competition photo `aron-wnbf-macau-2026.jpg`. Client before-and-after photos are in `images/transformations/`.

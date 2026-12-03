@@ -780,6 +780,87 @@ textarea {
   object-position: center 20%;
 }
 
+/* Transformations */
+
+.transformations {
+  border-top: 1px solid var(--line);
+  padding: 96px 0 100px;
+  background: #080808;
+}
+
+.transformations .section-head {
+  margin-bottom: 48px;
+}
+
+.tx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.tx-card {
+  margin: 0;
+}
+
+.tx-frame {
+  position: relative;
+  margin: 0 auto;
+  max-width: 800px;
+  background: #111;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.tx-frame picture,
+.tx-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+.tx-card-pair .tx-frame {
+  max-width: none;
+}
+
+.tx-card:has(.tx-labels-3) .tx-frame {
+  max-width: 960px;
+}
+
+.tx-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.tx-labels {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.72) 100%);
+  padding: 36px 16px 14px;
+}
+
+.tx-labels span {
+  font-family: var(--display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-align: center;
+}
+
+.tx-labels-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
 /* Awards */
 
 .awards .section-head {
@@ -1491,7 +1572,8 @@ textarea.invalid {
 
   .section,
   .about,
-  .connect { padding: 72px 0; }
+  .connect,
+  .transformations { padding: 72px 0; }
 
   .connect-grid {
     grid-template-columns: 1fr;
@@ -1502,6 +1584,18 @@ textarea.invalid {
   }
 
   .gallery-head { padding: 72px 0 24px; }
+}
+
+@media (max-width: 800px) {
+  .tx-pair {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .tx-card:has(.tx-labels-3) .tx-frame,
+  .tx-frame {
+    max-width: none;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1549,6 +1643,23 @@ textarea.invalid {
   .form-actions .btn { width: 100%; }
 
   .form-actions .btn-ghost { width: auto; }
+
+  .tx-pair {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .tx-list { gap: 28px; }
+
+  .tx-labels {
+    padding: 28px 10px 10px;
+  }
+
+  .tx-labels span {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+  }
+
 }
 
 @media (hover: none) {
